@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>여행쪼아 · 링크 모음</title>
+<meta name="description" content="6세 쌍둥이맘의 아이동반 숙소·겨울 체험 큐레이션 · 여행쪼아 링크 모음">
+<meta property="og:title" content="여행쪼아 · 링크 모음">
+<meta property="og:description" content="N잡맘 숙소·여행 큐레이션 🐥 6세 쌍둥이맘의 아이동반 숙소·겨울 체험 큐레이션">
+<meta property="og:image" content="./avatar.png">
+<meta name="theme-color" content="#FFF8EF">
+<link rel="icon" href="./avatar.png">
+<link rel="apple-touch-icon" href="./avatar.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style>
+  :root{
+    --cream:#FFF8EF;
+    --cream-2:#FFEFD8;
+    --butter:#FFE3AC;
+    --coral:#FF7A6B;
+    --coral-deep:#E9584C;
+    --coral-soft:#FFE9E4;
+    --ink:#453830;
+    --ink-soft:#8C7A6A;
+    --card:#FFFFFF;
+    --line:#F3E3CE;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    min-height:100dvh;
+    background:
+      radial-gradient(120% 60% at 12% 0%, #FFF4E1 0%, rgba(255,244,225,0) 60%),
+      radial-gradient(90% 50% at 92% 6%, #FFE7D9 0%, rgba(255,231,217,0) 62%),
+      linear-gradient(180deg, var(--cream) 0%, #FFFBF5 42%, #FFF6E9 100%);
+    color:var(--ink);
+    font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    -webkit-text-size-adjust:100%;
+    text-size-adjust:100%;
+    word-break:keep-all;
+  }
+  .wrap{
+    max-width:480px;
+    margin:0 auto;
+    padding:calc(26px + env(safe-area-inset-top)) 20px calc(26px + env(safe-area-inset-bottom));
+  }
+  /* ---------- header ---------- */
+  header{text-align:center;}
+  .avatar-frame{
+    position:relative;
+    width:96px;height:96px;
+    margin:0 auto 14px;
+    border-radius:50%;
+    background:linear-gradient(160deg,#FFFFFF 0%,var(--butter) 100%);
+    padding:4px;
+    box-shadow:0 10px 24px rgba(232,150,96,.20), 0 2px 6px rgba(232,150,96,.12);
+  }
+  .avatar-frame img{
+    display:block;width:100%;height:100%;
+    border-radius:50%;
+    object-fit:cover;
+    background:#FFFDF8;
+  }
+  .avatar-frame::after{
+    content:"🐥";
+    position:absolute;right:-4px;bottom:-2px;
+    width:30px;height:30px;border-radius:50%;
+    background:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:16px;
+    box-shadow:0 2px 8px rgba(0,0,0,.10);
+  }
+  h1{
+    margin:0;
+    font-size:26px;
+    font-weight:800;
+    letter-spacing:-0.4px;
+  }
+  .tagline{
+    margin:8px 0 0;
+    font-size:14px;
+    font-weight:700;
+    color:var(--coral-deep);
+    letter-spacing:-0.2px;
+  }
+  .tagline-2{
+    margin:6px 0 0;
+    font-size:13px;
+    line-height:1.55;
+    color:var(--ink-soft);
+    font-weight:500;
+    letter-spacing:-0.2px;
+  }
+  /* ---------- cards ---------- */
+  .links{
+    display:flex;
+    flex-direction:column;
+    gap:11px;
+    margin:22px 0 0;
+    padding:0;
+    list-style:none;
+  }
+  .card{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    width:100%;
+    min-height:68px;
+    padding:14px 15px;
+    border:1px solid var(--line);
+    border-radius:20px;
+    background:var(--card);
+    box-shadow:0 4px 14px rgba(196,150,108,.10), 0 1px 2px rgba(196,150,108,.07);
+    color:var(--ink);
+    text-decoration:none;
+    transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  }
+  .card:active{transform:scale(.975);box-shadow:0 2px 8px rgba(196,150,108,.12);}
+  .card.feature{
+    border-color:#FFCFC2;
+    background:linear-gradient(180deg,#FFFFFF 0%,#FFF7F2 100%);
+    box-shadow:0 8px 20px rgba(255,122,107,.14), 0 1px 2px rgba(196,150,108,.08);
+  }
+  .ico{
+    flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;
+    width:42px;height:42px;
+    border-radius:14px;
+    background:var(--coral-soft);
+    font-size:21px;
+    line-height:1;
+  }
+  .card.feature .ico{background:#FFE1D8;}
+  .links li:nth-child(3) .ico{background:#EAF3E6;}
+  .links li:nth-child(4) .ico{background:#FFF3D6;}
+  .links li:nth-child(5) .ico{background:#E8F0FA;}
+  .links li:nth-child(6) .ico{background:#FDECF3;}
+  .txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px;}
+  .badge{
+    align-self:flex-start;
+    display:inline-flex;align-items:center;gap:5px;
+    padding:3px 9px;
+    margin-bottom:2px;
+    border-radius:999px;
+    background:var(--coral);
+    color:#fff;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:-0.2px;
+    box-shadow:0 2px 6px rgba(255,122,107,.30);
+  }
+  .badge .dot{
+    width:5px;height:5px;border-radius:50%;
+    background:#fff;
+    animation:blink 1.4s infinite;
+  }
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+  .title{
+    font-size:15px;
+    font-weight:700;
+    line-height:1.35;
+    letter-spacing:-0.3px;
+  }
+  .sub{
+    font-size:12px;
+    font-weight:500;
+    color:var(--ink-soft);
+    letter-spacing:-0.2px;
+  }
+  .chev{
+    flex:0 0 auto;
+    color:#D8C6B4;
+    font-size:22px;
+    line-height:1;
+    font-weight:400;
+    padding-left:2px;
+  }
+  /* ---------- footer ---------- */
+  footer{
+    margin-top:26px;
+    text-align:center;
+    font-size:12px;
+    color:var(--ink-soft);
+    letter-spacing:0.2px;
+  }
+  footer .by{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:7px 14px;
+    border-radius:999px;
+    background:rgba(255,255,255,.72);
+    border:1px solid var(--line);
+    font-weight:600;
+  }
+  @media (prefers-reduced-motion:reduce){
+    .badge .dot{animation:none;}
+    .card{transition:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="avatar-frame"><img src="./avatar.png" alt="여행쪼아 프로필"></div>
+    <h1>여행쪼아</h1>
+    <p class="tagline">N잡맘 숙소·여행 큐레이션 🐥</p>
+    <p class="tagline-2">6세 쌍둥이맘의 아이동반 숙소·겨울 체험 큐레이션</p>
+  </header>
+
+  <ul class="links">
+    <li>
+      <a class="card feature" href="https://blog.naver.com/cute816">
+        <span class="ico">🎄</span>
+        <span class="txt">
+          <span class="badge" data-open-date="2026-11-30"><span class="dot"></span>오늘 11/30 18시 오픈</span>
+          <span class="title">여주 루덴시아 크리스마스 요금·사전예약</span>
+          <span class="sub">사전예약 오픈 소식</span>
+        </span>
+        <span class="chev">›</span>
+      </a>
+    </li>
+    <li>
+      <a class="card feature" href="https://blog.naver.com/cute816">
+        <span class="ico">♨️</span>
+        <span class="txt">
+          <span class="badge" data-open-date="2026-11-30"><span class="dot"></span>오늘 11/30 10시 오픈</span>
+          <span class="title">소노캄 경주 겨울 온천·풀앤스파 12월 요금</span>
+          <span class="sub">12월 요금·예약 소식</span>
+        </span>
+        <span class="chev">›</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://blog.naver.com/cute816">
+        <span class="ico">📝</span>
+        <span class="txt">
+          <span class="title">네이버 블로그 · 여행쪼아</span>
+          <span class="sub">여행·숙소·아이랑 체험 후기</span>
+        </span>
+        <span class="chev">›</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://allaroundgirl.tistory.com">
+        <span class="ico">🏨</span>
+        <span class="txt">
+          <span class="title">티스토리 숙소 큐레이션 · 숙소찜</span>
+          <span class="sub">국내·해외 숙소 큐레이션</span>
+        </span>
+        <span class="chev">›</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://juyoung5058-lang.github.io/blog-checklist/">
+        <span class="ico">✅</span>
+        <span class="txt">
+          <span class="title">블로그 발행 전 체크리스트 · 키워드 분석기</span>
+          <span class="sub">설치 없이 링크로 쓰는 웹앱</span>
+        </span>
+        <span class="chev">›</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="mailto:cute816@naver.com">
+        <span class="ico">💌</span>
+        <span class="txt">
+          <span class="title">협업·체험단 문의</span>
+          <span class="sub">cute816@naver.com</span>
+        </span>
+        <span class="chev">›</span>
+      </a>
+    </li>
+  </ul>
+
+  <footer><span class="by">by 여행쪼아</span></footer>
+
+</div>
+<script>
+  // 오픈일이 지난 배지는 자동으로 숨겨, 링크 페이지가 오래 걸려 있어도 틀린 날짜가 남지 않게 한다.
+  (function(){
+    var today = new Date();
+    var y = today.getFullYear();
+    var m = String(today.getMonth()+1).padStart(2,'0');
+    var d = String(today.getDate()).padStart(2,'0');
+    var now = y + '-' + m + '-' + d;
+    document.querySelectorAll('.badge[data-open-date]').forEach(function(el){
+      if (now > el.getAttribute('data-open-date')) el.style.display = 'none';
+    });
+  })();
+</script>
+</body>
+</html>
