@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>쭈야 비서실 · PICKLE OFFICE</title>
+<meta name="description" content="주영님의 오늘 챙길 자리를 모아 둔 쭈야의 3D 비서실">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F9F3EE">
+<meta property="og:title" content="쭈야 비서실 · PICKLE OFFICE">
+<meta property="og:description" content="방 안의 네 가지 소품을 누르면 오늘 챙길 자리로 데려다드려요.">
+<meta property="og:image" content="https://juyoung5058-lang.github.io/office/room.png">
+<meta property="og:url" content="https://juyoung5058-lang.github.io/office/">
+<meta property="og:type" content="website">
+<link rel="icon" href="./room.png">
+<link rel="apple-touch-icon" href="./room.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style>
+  :root{
+    --cream:#F9F3EE;
+    --cream-2:#FFF9F4;
+    --pink:#F7A6BC;
+    --pink-deep:#E9708F;
+    --pink-soft:#FDE7EE;
+    --pink-line:#F6DCE5;
+    --ink:#4A3B3F;
+    --ink-soft:#8E7C82;
+    --card:#FFFDFB;
+    --shadow:0 14px 30px rgba(196,140,158,.16), 0 2px 6px rgba(196,140,158,.10);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh;min-height:100dvh;
+    background:
+      radial-gradient(120% 55% at 8% 0%, #FFF1F4 0%, rgba(255,241,244,0) 62%),
+      radial-gradient(90% 45% at 96% 4%, #FFF4E8 0%, rgba(255,244,232,0) 60%),
+      linear-gradient(180deg, var(--cream) 0%, #FDF8F4 45%, #FBF2EC 100%);
+    color:var(--ink);
+    font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    text-size-adjust:100%;
+    word-break:keep-all;
+  }
+  .wrap{
+    max-width:460px;
+    margin:0 auto;
+    padding:calc(24px + env(safe-area-inset-top)) 18px calc(30px + env(safe-area-inset-bottom));
+  }
+  /* header */
+  .label{
+    display:inline-flex;align-items:center;gap:6px;
+    margin:0 0 12px;
+    padding:6px 12px;
+    border-radius:999px;
+    background:#fff;
+    border:1px solid var(--pink-line);
+    color:var(--pink-deep);
+    font-size:11px;font-weight:800;letter-spacing:.06em;
+    box-shadow:0 2px 8px rgba(214,160,176,.12);
+  }
+  h1{
+    margin:0;
+    font-size:25px;font-weight:800;line-height:1.32;letter-spacing:-.6px;
+  }
+  h1 .name{color:var(--pink-deep);}
+  .sub{
+    margin:9px 0 0;
+    font-size:13.5px;line-height:1.6;font-weight:500;color:var(--ink-soft);letter-spacing:-.2px;
+  }
+  /* room */
+  .room-card{
+    position:relative;
+    margin:18px 0 0;
+    padding:8px;
+    border-radius:30px;
+    background:linear-gradient(180deg,#FFFFFF 0%,#FFF8FA 100%);
+    border:1px solid var(--pink-line);
+    box-shadow:var(--shadow);
+  }
+  .room{position:relative;border-radius:23px;overflow:hidden;background:#FDF1EC;}
+  .room img{display:block;width:100%;height:auto;}
+  .hotspot{
+    position:absolute;
+    left:var(--x);top:var(--y);
+    transform:translate(-50%,-50%);
+    width:46px;height:46px;
+    display:flex;align-items:center;justify-content:center;
+    padding:0;
+    border:1px solid rgba(255,255,255,.9);
+    border-radius:50%;
+    background:rgba(255,255,255,.86);
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+    box-shadow:0 6px 16px rgba(198,120,146,.32), 0 1px 2px rgba(198,120,146,.22);
+    font-size:21px;line-height:1;
+    cursor:pointer;
+    transition:transform .18s ease, box-shadow .18s ease;
+    animation:bob 3.4s ease-in-out infinite;
+  }
+  .hotspot:nth-of-type(2){animation-delay:.5s;}
+  .hotspot:nth-of-type(3){animation-delay:1s;}
+  .hotspot:nth-of-type(4){animation-delay:1.5s;}
+  .hotspot::after{
+    content:"";
+    position:absolute;inset:-6px;
+    border-radius:50%;
+    border:1.5px solid rgba(233,112,143,.32);
+    animation:ring 2.8s ease-out infinite;
+  }
+  .hotspot:active{transform:translate(-50%,-50%) scale(.92);}
+  @keyframes bob{0%,100%{translate:0 0;}50%{translate:0 -4px;}}
+  @keyframes ring{0%{transform:scale(.86);opacity:.85;}70%{transform:scale(1.18);opacity:0;}100%{opacity:0;}}
+  .hint{
+    position:absolute;left:12px;bottom:12px;
+    display:inline-flex;align-items:center;gap:5px;
+    padding:7px 11px;
+    border-radius:999px;
+    background:rgba(255,255,255,.92);
+    color:#A86A80;
+    font-size:11.5px;font-weight:700;letter-spacing:-.1px;
+    box-shadow:0 4px 12px rgba(180,120,140,.18);
+  }
+  /* mascot bubble */
+  .mascot-btn{
+    position:absolute;left:50%;top:58%;
+    transform:translate(-50%,-50%);
+    width:34%;height:34%;
+    padding:0;border:0;background:transparent;border-radius:50%;
+    cursor:pointer;
+  }
+  .bubble{
+    position:absolute;left:50%;top:36%;
+    transform:translate(-50%,-100%) scale(.92);
+    width:max-content;max-width:86%;
+    padding:10px 14px;
+    border-radius:16px;
+    background:#fff;
+    border:1px solid var(--pink-line);
+    box-shadow:0 10px 22px rgba(196,140,158,.20);
+    font-size:12.5px;font-weight:600;line-height:1.45;color:#6E5560;letter-spacing:-.2px;
+    text-align:center;
+    opacity:0;pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease;
+  }
+  .bubble.on{opacity:1;transform:translate(-50%,-100%) scale(1);pointer-events:auto;}
+  .bubble::after{
+    content:"";position:absolute;left:50%;bottom:-6px;
+    width:12px;height:12px;margin-left:-6px;
+    background:#fff;border-right:1px solid var(--pink-line);border-bottom:1px solid var(--pink-line);
+    transform:rotate(45deg);
+  }
+  /* quick menu */
+  .quick{
+    display:grid;grid-template-columns:1fr 1fr;gap:10px;
+    margin:16px 0 0;
+  }
+  .qbtn{
+    display:flex;align-items:center;gap:9px;
+    padding:14px 12px;
+    border-radius:18px;
+    background:var(--card);
+    border:1px solid var(--pink-line);
+    box-shadow:0 4px 12px rgba(196,140,158,.10);
+    color:var(--ink);
+    font-family:inherit;font-size:13.5px;font-weight:700;letter-spacing:-.3px;
+    text-align:left;cursor:pointer;
+    transition:transform .16s ease, box-shadow .16s ease;
+  }
+  .qbtn:active{transform:scale(.975);box-shadow:0 2px 8px rgba(196,140,158,.14);}
+  .qbtn .e{
+    flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+    width:30px;height:30px;border-radius:11px;background:var(--pink-soft);font-size:16px;
+  }
+  footer{
+    margin:22px 0 0;text-align:center;
+    font-size:11.5px;color:#B6A2A8;letter-spacing:.02em;
+  }
+  /* sheet */
+  .backdrop{
+    position:fixed;inset:0;z-index:40;
+    background:rgba(74,59,63,.32);
+    opacity:0;pointer-events:none;transition:opacity .24s ease;
+  }
+  .backdrop.on{opacity:1;pointer-events:auto;}
+  .sheet{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;
+    max-width:460px;margin:0 auto;
+    max-height:86vh;max-height:86dvh;
+    display:flex;flex-direction:column;
+    padding:10px 0 calc(14px + env(safe-area-inset-bottom));
+    background:#FFFCFA;
+    border-radius:26px 26px 0 0;
+    box-shadow:0 -14px 40px rgba(120,80,95,.22);
+    transform:translateY(104%);
+    transition:transform .3s cubic-bezier(.22,.9,.28,1);
+  }
+  .sheet.on{transform:translateY(0);}
+  .grab{width:42px;height:5px;border-radius:99px;background:#EFDCE3;margin:2px auto 10px;}
+  .sheet-head{padding:0 20px 12px;border-bottom:1px solid #F6E9EC;}
+  .sheet-head h2{margin:0;font-size:18px;font-weight:800;letter-spacing:-.4px;}
+  .sheet-head p{margin:5px 0 0;font-size:12.5px;font-weight:500;color:var(--ink-soft);}
+  .sheet-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 14px 6px;overscroll-behavior:contain;}
+  .row{
+    display:flex;align-items:center;gap:11px;
+    padding:12px 12px;
+    margin-bottom:8px;
+    border-radius:16px;
+    background:#fff;
+    border:1px solid #F6E9EC;
+    text-decoration:none;color:inherit;
+    transition:transform .14s ease, background .14s ease;
+  }
+  a.row:active{transform:scale(.985);background:#FFF6F9;}
+  .row .e{
+    flex:0 0 auto;width:36px;height:36px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--pink-soft);font-size:17px;
+  }
+  .row .t{flex:1 1 auto;min-width:0;}
+  .row .t b{display:block;font-size:14px;font-weight:700;letter-spacing:-.3px;line-height:1.35;}
+  .row .t span{display:block;margin-top:2px;font-size:11.5px;font-weight:500;color:var(--ink-soft);letter-spacing:-.1px;}
+  .row .go{flex:0 0 auto;color:#DCC3CC;font-size:19px;line-height:1;}
+  /* schedule timeline */
+  .tl{list-style:none;margin:0;padding:0 2px;}
+  .tl li{position:relative;display:flex;gap:11px;padding:0 0 14px 2px;}
+  .tl li::before{
+    content:"";position:absolute;left:71px;top:26px;bottom:2px;width:1.5px;background:#F3E2E8;
+  }
+  .tl li:last-child{padding-bottom:2px;}
+  .tl li:last-child::before{display:none;}
+  .when{
+    flex:0 0 auto;width:54px;
+    display:flex;flex-direction:column;align-items:center;gap:2px;
+    padding-top:2px;
+  }
+  .when .d{font-size:12.5px;font-weight:800;color:var(--pink-deep);letter-spacing:-.2px;}
+  .when .h{font-size:11px;font-weight:700;color:#B79AA3;letter-spacing:-.1px;}
+  .dot{
+    flex:0 0 auto;margin-top:7px;
+    width:9px;height:9px;border-radius:50%;
+    background:var(--pink);box-shadow:0 0 0 3px #FDEBF1;
+  }
+  .tl .txt{flex:1 1 auto;min-width:0;padding-top:1px;}
+  .tl .txt b{display:block;font-size:13.5px;font-weight:700;line-height:1.4;letter-spacing:-.3px;}
+  .tl .txt span{display:block;margin-top:2px;font-size:11.5px;font-weight:500;color:var(--ink-soft);line-height:1.45;}
+  .tl li.today .dot{background:var(--pink-deep);box-shadow:0 0 0 3px #FBDDE7;}
+  .close{
+    margin:8px auto 0;
+    display:block;padding:11px 26px;
+    border:0;border-radius:999px;
+    background:#F7E7ED;color:#9A6478;
+    font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hotspot,.hotspot::after{animation:none;}
+    .sheet,.backdrop,.bubble{transition:none;}
+  }
+  @media (min-width:420px){
+    h1{font-size:27px;}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="label">🌸 PICKLE OFFICE · 쭈야</p>
+  <h1><span class="name">주영님</span>, 오늘의 비서실이에요</h1>
+  <p class="sub">방 안의 네 가지 소품을 누르면 오늘 챙길 자리로 데려다드릴게요.</p>
+
+  <section class="room-card">
+    <div class="room">
+      <picture>
+        <source srcset="./room.webp" type="image/webp">
+        <img src="./room.png" alt="분홍색 벽과 원목 바닥의 3D 비서실. 가운데 러그 위에 분홍색 ㅈ 모양 캐릭터 쭈야가 앉아 있고, 왼쪽 위에는 모니터가 있는 책상, 왼쪽 아래에는 핑크 캐리어, 오른쪽 아래에는 편지봉투가 놓인 협탁, 오른쪽 위에는 햇살 드는 창문과 달력이 있다." width="1000" height="1000">
+      </picture>
+
+      <button class="hotspot" type="button" data-sheet="tools" style="--x:22%;--y:31%" aria-label="툴·체크 열기">💻</button>
+      <button class="hotspot" type="button" data-sheet="sns" style="--x:19%;--y:68.5%" aria-label="SNS·버퍼 열기">🧳</button>
+      <button class="hotspot" type="button" data-sheet="blog" style="--x:82%;--y:67%" aria-label="블로그·수익 열기">✉️</button>
+      <button class="hotspot" type="button" data-sheet="plan" style="--x:73%;--y:24.5%" aria-label="일정·오픈런 열기">📅</button>
+
+      <button class="mascot-btn" type="button" id="mascot" aria-label="쭈야에게 인사하기"></button>
+      <div class="bubble" id="bubble" role="status">
+        오늘 밤은 쉬고, 내일 09:50부터 세 건만 챙기면 돼요 🌙<br>
+        <span style="font-weight:700;color:#D4668A;">12/1 오픈런 3건 →</span>
+      </div>
+
+      <span class="hint">✨ 소품을 눌러보세요</span>
+    </div>
+  </section>
+
+  <nav class="quick" aria-label="빠른 메뉴">
+    <button class="qbtn" type="button" data-sheet="tools"><span class="e">💻</span>툴·체크</button>
+    <button class="qbtn" type="button" data-sheet="blog"><span class="e">✉️</span>블로그·수익</button>
+    <button class="qbtn" type="button" data-sheet="sns"><span class="e">🧳</span>SNS·버퍼</button>
+    <button class="qbtn" type="button" data-sheet="plan"><span class="e">📅</span>일정·오픈런</button>
+  </nav>
+
+  <footer>by 쭈야 · 주영님의 비서 · 2026.11.30 기준</footer>
+</main>
+
+<div class="backdrop" id="backdrop"></div>
+
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
+  <div class="grab" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <h2 id="sheetTitle"></h2>
+    <p id="sheetDesc"></p>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+  <button class="close" type="button" id="closeBtn">닫기</button>
+</section>
+
+<script>
+(function(){
+  var DATA = {
+    tools: {
+      title: "💻 툴·체크",
+      desc: "글 쓸 때 바로 여는 세 가지",
+      rows: [
+        {e:"🧾", t:"블로그 체크리스트", s:"발행 전 최종 점검 · 사진·여백·링크", u:"https://juyoung5058-lang.github.io/blog-checklist/"},
+        {e:"🔍", t:"황금키워드 분석기", s:"3년 흐름·경쟁 강도 한눈에", u:"https://juyoung5058-lang.github.io/blog-checklist/keyword.html"},
+        {e:"🖼️", t:"카드뉴스 메이커", s:"1080 캐러셀 5장 바로 뽑기", u:"https://juyoung5058-lang.github.io/blog-checklist/cardnews.html"}
+      ]
+    },
+    blog: {
+      title: "✉️ 블로그·수익",
+      desc: "발행 채널과 제휴 사이트",
+      rows: [
+        {e:"📝", t:"네이버 블로그 · 여행쪼아", s:"평일 10:00 · 18:00 두 편", u:"https://blog.naver.com/cute816"},
+        {e:"🏨", t:"티스토리 · 숙소찜", s:"구글 유입 · 마리트·쿠팡·애드센스", u:"https://allaroundgirl.tistory.com"},
+        {e:"🔗", t:"여행쪼아 링크 모음", s:"인스타·협업 링크 페이지", u:"https://juyoung5058-lang.github.io/"},
+        {e:"✈️", t:"마이리얼트립 파트너스", s:"제휴 링크 만들기 · 12/5 첫 정산", u:"https://partners.myrealtrip.com"},
+        {e:"⏰", t:"세시간전", s:"트립닷컴·아고다·클룩 통합", u:"https://app.3ha.in"}
+      ]
+    },
+    sns: {
+      title: "🧳 SNS·버퍼",
+      desc: "릴스·인스타툰·예약 발행",
+      rows: [
+        {e:"🌿", t:"인스타 · 숙소 @jjoa.stay", s:"숙소 큐레이션 릴스·피드", u:"https://www.instagram.com/jjoa.stay/"},
+        {e:"🦆", t:"인스타 · 오리엄마 @sweetgirl5058", s:"N잡맘 인스타툰", u:"https://www.instagram.com/sweetgirl5058/"},
+        {e:"🎵", t:"틱톡 @kimjuyoung5058", s:"릴스 리메이크", u:"https://www.tiktok.com/@kimjuyoung5058"},
+        {e:"🗓️", t:"Buffer", s:"3채널 예약 발행 (연결 0/3)", u:"https://publish.buffer.com"}
+      ]
+    },
+    plan: null
+  };
+
+  var PLAN = [
+    {d:"12/1", w:"화", h:"09:50", t:"서울우유 양주공장 12월 예약 오픈", s:"10분 전에 알람 · 아이들 평일 체험 자리"},
+    {d:"12/1", w:"화", h:"10:00", t:"도미노피자 12월 피자교실 공지 확인", s:"공지 뜨면 바로 접수"},
+    {d:"12/1", w:"화", h:"10:05", t:"마이리얼특가 오픈 (12/1~12/7)", s:"해외 숙소·투어 최대 50%, 20만 원 이상 +5%"},
+    {d:"12/2", w:"수", h:"10:15", t:"티스토리 구글 서치콘솔 색인 재확인", s:"설악 쏘라노 · 그랜드 하얏트 서울"},
+    {d:"12/3", w:"목", h:"", t:"애드센스 승인 · 크몽 5건 · 레뷰 발표", s:"세 곳 결과 한 번에 확인"},
+    {d:"12/5", w:"토", h:"10:00", t:"마리트 첫 정산 확인", s:"파라다이스시티 정산 예상 8,915원"},
+    {d:"12/7", w:"월", h:"12:50", t:"굽네 오븐클래스 재도전", s:"1아이디 2인 · 남편 계정과 나눠 예약"}
+  ];
+
+  function planHTML(){
+    var html = '<ul class="tl">';
+    PLAN.forEach(function(p){
+      html += '<li>' +
+        '<div class="when"><span class="d">' + p.d + '</span><span class="h">' + (p.w + (p.h ? " " + p.h : "")) + '</span></div>' +
+        '<span class="dot" aria-hidden="true"></span>' +
+        '<div class="txt"><b>' + p.t + '</b><span>' + p.s + '</span></div>' +
+      '</li>';
+    });
+    html += '</ul>';
+    html += '<a class="row" href="https://juyoung5058-lang.github.io/blog-checklist/" ' +
+            'style="margin-top:6px"><span class="e">🧾</span><span class="t"><b>오픈런 끝나면 체크리스트</b>' +
+            '<span>글 발행 전 점검은 여기서</span></span><span class="go">›</span></a>';
+    return html;
+  }
+
+  var sheet = document.getElementById('sheet');
+  var body = document.getElementById('sheetBody');
+  var titleEl = document.getElementById('sheetTitle');
+  var descEl = document.getElementById('sheetDesc');
+  var backdrop = document.getElementById('backdrop');
+  var lastFocus = null;
+
+  function openSheet(key){
+    var conf = key === 'plan' ? {title:"📅 일정·오픈런", desc:"11/30 밤 기준 · 12/1 ~ 12/7"} : DATA[key];
+    if(!conf) return;
+    titleEl.textContent = conf.title;
+    descEl.textContent = conf.desc;
+    if(key === 'plan'){
+      body.innerHTML = planHTML();
+    } else {
+      body.innerHTML = conf.rows.map(function(r){
+        return '<a class="row" href="' + r.u + '" target="_blank" rel="noopener">' +
+          '<span class="e">' + r.e + '</span>' +
+          '<span class="t"><b>' + r.t + '</b><span>' + r.s + '</span></span>' +
+          '<span class="go">›</span></a>';
+      }).join('');
+    }
+    body.scrollTop = 0;
+    lastFocus = document.activeElement;
+    sheet.classList.add('on');
+    backdrop.classList.add('on');
+    sheet.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('closeBtn').focus({preventScroll:true});
+  }
+
+  function closeSheet(){
+    sheet.classList.remove('on');
+    backdrop.classList.remove('on');
+    sheet.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+    if(lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
+  }
+
+  document.querySelectorAll('[data-sheet]').forEach(function(el){
+    el.addEventListener('click', function(){ openSheet(el.getAttribute('data-sheet')); });
+  });
+  document.getElementById('closeBtn').addEventListener('click', closeSheet);
+  backdrop.addEventListener('click', closeSheet);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeSheet(); });
+
+  // 캐릭터를 누르면 말풍선 → 일정 열기
+  var mascot = document.getElementById('mascot');
+  var bubble = document.getElementById('bubble');
+  mascot.addEventListener('click', function(e){
+    e.stopPropagation();
+    bubble.classList.toggle('on');
+  });
+  bubble.addEventListener('click', function(){ bubble.classList.remove('on'); openSheet('plan'); });
+  document.addEventListener('click', function(e){
+    if(!bubble.contains(e.target) && e.target !== mascot) bubble.classList.remove('on');
+  });
+})();
+</script>
+</body>
+</html>
