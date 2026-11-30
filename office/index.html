@@ -121,7 +121,7 @@
     font-size:11.5px;font-weight:700;letter-spacing:-.1px;
     box-shadow:0 4px 12px rgba(180,120,140,.18);
   }
-  /* mascot bubble */
+  /* mascot toast */
   .mascot-btn{
     position:absolute;left:50%;top:58%;
     transform:translate(-50%,-50%);
@@ -129,26 +129,33 @@
     padding:0;border:0;background:transparent;border-radius:50%;
     cursor:pointer;
   }
-  .bubble{
-    position:absolute;left:50%;top:36%;
-    transform:translate(-50%,-100%) scale(.92);
-    width:max-content;max-width:86%;
-    padding:10px 14px;
-    border-radius:16px;
+  .toast{
+    position:fixed;left:50%;z-index:45;
+    bottom:calc(18px + env(safe-area-inset-bottom));
+    width:calc(100% - 36px);max-width:424px;
+    display:flex;align-items:center;gap:10px;
+    padding:12px 12px 12px 13px;
+    border-radius:20px;
     background:#fff;
     border:1px solid var(--pink-line);
-    box-shadow:0 10px 22px rgba(196,140,158,.20);
-    font-size:12.5px;font-weight:600;line-height:1.45;color:#6E5560;letter-spacing:-.2px;
-    text-align:center;
-    opacity:0;pointer-events:none;
-    transition:opacity .2s ease, transform .2s ease;
+    box-shadow:0 14px 32px rgba(150,95,115,.22);
+    transform:translate(-50%,130%);
+    opacity:0;pointer-events:none;visibility:hidden;
+    transition:transform .32s cubic-bezier(.22,.9,.28,1), opacity .24s ease, visibility .24s;
   }
-  .bubble.on{opacity:1;transform:translate(-50%,-100%) scale(1);pointer-events:auto;}
-  .bubble::after{
-    content:"";position:absolute;left:50%;bottom:-6px;
-    width:12px;height:12px;margin-left:-6px;
-    background:#fff;border-right:1px solid var(--pink-line);border-bottom:1px solid var(--pink-line);
-    transform:rotate(45deg);
+  .toast.on{transform:translate(-50%,0);opacity:1;pointer-events:auto;visibility:visible;}
+  .toast .ic{
+    flex:0 0 auto;width:30px;height:30px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--pink-soft);font-size:16px;
+  }
+  .toast .tx{flex:1 1 auto;font-size:12.5px;font-weight:600;line-height:1.45;color:#6E5560;letter-spacing:-.2px;}
+  .toast .go{
+    flex:0 0 auto;
+    padding:8px 12px;border:0;border-radius:999px;
+    background:var(--pink-deep);color:#fff;
+    font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:-.2px;
+    cursor:pointer;
   }
   /* quick menu */
   .quick{
@@ -254,7 +261,7 @@
   }
   @media (prefers-reduced-motion: reduce){
     .hotspot,.hotspot::after{animation:none;}
-    .sheet,.backdrop,.bubble{transition:none;}
+    .sheet,.backdrop,.toast{transition:none;}
   }
   @media (min-width:420px){
     h1{font-size:27px;}
@@ -280,11 +287,6 @@
       <button class="hotspot" type="button" data-sheet="plan" style="--x:73%;--y:24.5%" aria-label="일정·오픈런 열기">📅</button>
 
       <button class="mascot-btn" type="button" id="mascot" aria-label="쭈야에게 인사하기"></button>
-      <div class="bubble" id="bubble" role="status">
-        오늘 밤은 쉬고, 내일 09:50부터 세 건만 챙기면 돼요 🌙<br>
-        <span style="font-weight:700;color:#D4668A;">12/1 오픈런 3건 →</span>
-      </div>
-
       <span class="hint">✨ 소품을 눌러보세요</span>
     </div>
   </section>
@@ -298,6 +300,12 @@
 
   <footer>by 쭈야 · 주영님의 비서 · 2026.11.30 기준</footer>
 </main>
+
+<div class="toast" id="bubble" role="status" aria-live="polite">
+  <span class="ic" aria-hidden="true">🐣</span>
+  <span class="tx">오늘 밤은 쉬고, 내일 09:50부터 세 건만 챙기면 돼요 🌙</span>
+  <button class="go" type="button" id="toastGo">일정 3건</button>
+</div>
 
 <div class="backdrop" id="backdrop"></div>
 
@@ -419,16 +427,25 @@
   backdrop.addEventListener('click', closeSheet);
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeSheet(); });
 
-  // 캐릭터를 누르면 말풍선 → 일정 열기
+  // 캐릭터를 누르면 안내 토스트 → 일정 열기
   var mascot = document.getElementById('mascot');
-  var bubble = document.getElementById('bubble');
+  var toast = document.getElementById('bubble');
+  var toastTimer = null;
+  function hideToast(){
+    toast.classList.remove('on');
+    if(toastTimer){ clearTimeout(toastTimer); toastTimer = null; }
+  }
   mascot.addEventListener('click', function(e){
     e.stopPropagation();
-    bubble.classList.toggle('on');
+    if(toast.classList.contains('on')){ hideToast(); return; }
+    toast.classList.add('on');
+    toastTimer = setTimeout(hideToast, 7000);
   });
-  bubble.addEventListener('click', function(){ bubble.classList.remove('on'); openSheet('plan'); });
+  document.getElementById('toastGo').addEventListener('click', function(){
+    hideToast(); openSheet('plan');
+  });
   document.addEventListener('click', function(e){
-    if(!bubble.contains(e.target) && e.target !== mascot) bubble.classList.remove('on');
+    if(toast.classList.contains('on') && !toast.contains(e.target) && e.target !== mascot) hideToast();
   });
 })();
 </script>
