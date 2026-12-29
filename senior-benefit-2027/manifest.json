@@ -1,0 +1,31 @@
+{
+  "name": "2027 어르신 혜택 계산기",
+  "short_name": "어르신 혜택",
+  "description": "2027년 기초연금·노인일자리·병원비·통신비·지하철까지 받을 수 있는 혜택을 큰 글씨로 쉽게 확인하세요.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF8F3",
+  "theme_color": "#14453D",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
