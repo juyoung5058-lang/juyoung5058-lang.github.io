@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://juyoung5058-lang.github.io/senior-benefit-2027/sitemap.xml
