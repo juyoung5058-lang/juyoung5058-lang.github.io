@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /fonts/
+
+Sitemap: https://juyoung5058-lang.github.io/moonlit-fortune-2027/sitemap.xml
