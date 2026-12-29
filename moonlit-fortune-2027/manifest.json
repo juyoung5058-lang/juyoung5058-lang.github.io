@@ -1,0 +1,16 @@
+{
+  "name": "달빛아카이브 2027 — 2027 생존 리포트",
+  "short_name": "달빛아카이브 2027",
+  "description": "점집 말고 현실 데이터로 보는 2027 붉은 양의 해 생존 리포트. 타로 처방전 · 2027 신년운세 · 친구 궁합 영수증.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF8F3",
+  "theme_color": "#FAF8F3",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
